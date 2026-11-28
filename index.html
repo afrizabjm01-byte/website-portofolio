@@ -274,63 +274,149 @@
         font-size: 0.88rem;
       }
       /* ===== ANIMASI ===== */
-      @keyframes up { from { opacity: 0; translate: 0 28px; } }
-      @keyframes pop { from { opacity: 0; scale: 0.94; } }
-      @keyframes dlg { from { opacity: 0; translate: 0 18px; scale: 0.97; } }
-      @keyframes fade { from { opacity: 0; } }
-      @keyframes float { to { translate: -40px 50px; scale: 1.15; } }
+      @keyframes up {
+        from {
+          opacity: 0;
+          translate: 0 28px;
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          scale: 0.94;
+        }
+      }
+      @keyframes dlg {
+        from {
+          opacity: 0;
+          translate: 0 18px;
+          scale: 0.97;
+        }
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes float {
+        to {
+          translate: -40px 50px;
+          scale: 1.15;
+        }
+      }
 
       /* progress bar scroll */
       #bar {
-        position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 20;
-        background: var(--accent); transform-origin: left; scale: 0 1;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 20;
+        background: var(--accent);
+        transform-origin: left;
+        scale: 0 1;
       }
 
       /* hero: muncul berurutan saat halaman dibuka */
-      .hero > * { animation: up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-      .hero > :nth-child(2) { animation-delay: 0.12s; }
-      .hero > :nth-child(3) { animation-delay: 0.24s; }
-      #home { position: relative; }
+      .hero > * {
+        animation: up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      .hero > :nth-child(2) {
+        animation-delay: 0.12s;
+      }
+      .hero > :nth-child(3) {
+        animation-delay: 0.24s;
+      }
+      #home {
+        position: relative;
+      }
       #home::before {
-        content: ""; position: absolute; right: 0; top: 60px; z-index: -1;
-        width: 320px; height: 320px; border-radius: 50%;
-        background: var(--accent); filter: blur(90px); opacity: 0.18;
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 60px;
+        z-index: -1;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: var(--accent);
+        filter: blur(90px);
+        opacity: 0.18;
         animation: float 9s ease-in-out infinite alternate;
       }
 
       /* garis bawah menu aktif */
-      nav a.l { position: relative; }
-      nav a.l::after {
-        content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
-        height: 2px; background: var(--accent);
-        scale: 0 1; transform-origin: left; transition: scale 0.3s;
+      nav a.l {
+        position: relative;
       }
-      nav a.l.on::after { scale: 1 1; }
+      nav a.l::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 2px;
+        background: var(--accent);
+        scale: 0 1;
+        transform-origin: left;
+        transition: scale 0.3s;
+      }
+      nav a.l.on::after {
+        scale: 1 1;
+      }
 
       /* tombol */
-      .btn:active, .ic:active { scale: 0.94; }
-      .btn.p:hover { translate: 0 -2px; }
-      #theme { transition: 0.5s; }
+      .btn:active,
+      .ic:active {
+        scale: 0.94;
+      }
+      .btn.p:hover {
+        translate: 0 -2px;
+      }
+      #theme {
+        transition: 0.5s;
+      }
 
       /* muncul saat di-scroll */
       .rv {
-        opacity: 0; translate: 0 24px;
-        transition: opacity 0.7s ease var(--d, 0s), translate 0.7s ease var(--d, 0s);
+        opacity: 0;
+        translate: 0 24px;
+        transition:
+          opacity 0.7s ease var(--d, 0s),
+          translate 0.7s ease var(--d, 0s);
       }
-      .rv.in { opacity: 1; translate: 0 0; }
+      .rv.in {
+        opacity: 1;
+        translate: 0 0;
+      }
       .card.rv {
         transition:
-          opacity 0.7s ease var(--d, 0s), translate 0.7s ease var(--d, 0s),
-          transform 0.25s, border-color 0.25s;
+          opacity 0.7s ease var(--d, 0s),
+          translate 0.7s ease var(--d, 0s),
+          transform 0.25s,
+          border-color 0.25s;
       }
-      .card.pop { animation: pop 0.35s ease both; }
-      .card .thumb { transition: scale 0.4s; }
-      .card:hover .thumb { scale: 1.04; }
-      .card { overflow: hidden; }
+      .card.pop {
+        animation: pop 0.35s ease both;
+      }
+      .card .thumb {
+        transition: scale 0.4s;
+      }
+      .card:hover .thumb {
+        scale: 1.04;
+      }
+      .card {
+        overflow: hidden;
+      }
 
       /* pop-up */
-      dialog[open] { animation: dlg 0.3s ease; }
-      dialog[open]::backdrop { animation: fade 0.3s ease; }
+      dialog[open] {
+        animation: dlg 0.3s ease;
+      }
+      dialog[open]::backdrop {
+        animation: fade 0.3s ease;
+      }
 
       @media (prefers-reduced-motion: reduce) {
         * {
@@ -338,7 +424,10 @@
           animation: none !important;
           scroll-behavior: auto !important;
         }
-        .rv { opacity: 1; translate: none; }
+        .rv {
+          opacity: 1;
+          translate: none;
+        }
       }
     </style>
   </head>
@@ -407,24 +496,15 @@
             </div>
           </article>
           <article class="card" data-cat="doc" data-src="">
-            <img class="thumb" src="dokumentasi.jpeg" height="200px" width="300px">
+            <img
+              class="thumb"
+              src="dokumentasi.jpeg"
+              height="200px"
+              width="300px"
+            />
             <div class="t">
               <h3 data-i="p3t"></h3>
               <p data-i="p3d"></p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="cert">
-        <h2 data-i="n4"></h2>
-        <p class="sub" data-i="certp"></p>
-        <div class="grid">
-          <article class="card" data-cat="cert" data-src="">
-            <div class="thumb">sertifikat.jpg</div>
-            <div class="t">
-              <h3 data-i="c1t"></h3>
-              <p>2026 · Penerbit</p>
             </div>
           </article>
         </div>
@@ -476,7 +556,7 @@
           cta1: "Lihat karya",
           cta2: "Hubungi saya",
           aboutp:
-          "Boujour,perkenalkan nama ku Muhammad Afriza Nugraha seorang siswa smkn2 bjm jurusan pplg.Saat ini aku lagi belajar membuat suatu website untuk bekalku did dunia kerja nantinya.Aku adalah orang yang menjujung tinggi kejujuran dalam hal apa pun mau itu pekerjaan,bermain game,berteman,dan berkomunikasi.",
+            "Boujour,perkenalkan nama ku Muhammad Afriza Nugraha seorang siswa smkn2 bjm jurusan pplg.Saat ini aku lagi belajar membuat suatu website untuk bekalku did dunia kerja nantinya.Aku adalah orang yang menjujung tinggi kejujuran dalam hal apa pun mau itu pekerjaan,bermain game,berteman,dan berkomunikasi.",
           skills: "Keahlian",
           workp:
             "Kumpulan proyek dan dokumentasi hasil kerja. Klik kartu untuk melihat lebih besar.",
@@ -503,8 +583,7 @@
           n4: "Certificates",
           n5: "Contact",
           hi: "Hi, I'm",
-          intro:
-            "A SMKN 2 BANJARAMASIN student who love challenging thing.",
+          intro: "A SMKN 2 BANJARAMASIN student who love challenging thing.",
           cta1: "View work",
           cta2: "Contact me",
           aboutp:
@@ -557,7 +636,8 @@
           (b.onclick = () => {
             $(".tabs .btn").forEach((x) => x.classList.toggle("on", x === b));
             $("#work .card").forEach((c) => {
-              const hide = b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f;
+              const hide =
+                b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f;
               c.classList.toggle("hide", hide);
               c.classList.remove("pop");
               if (!hide) {
@@ -617,7 +697,9 @@
           }),
         { threshold: 0.15 },
       );
-      $("section:not(#home) h2, .sub, .about > *, .tabs, .card, .chips span, .links a").forEach((e) => {
+      $(
+        "section:not(#home) h2, .sub, .about > *, .tabs, .card, .chips span, .links a",
+      ).forEach((e) => {
         const i = [...e.parentElement.children].indexOf(e);
         e.style.setProperty("--d", i * 0.1 + "s");
         e.classList.add("rv");
@@ -628,7 +710,9 @@
       const bar = $("#bar")[0];
       addEventListener(
         "scroll",
-        () => (bar.style.scale = scrollY / (root.scrollHeight - innerHeight) + " 1"),
+        () =>
+          (bar.style.scale =
+            scrollY / (root.scrollHeight - innerHeight) + " 1"),
         { passive: true },
       );
 
