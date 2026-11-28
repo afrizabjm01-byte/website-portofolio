@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Portofolio – Nama Kamu</title>
+    <title>Portofolio – Muhammad Afriza Nugraha</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
@@ -273,15 +273,77 @@
         color: var(--mute);
         font-size: 0.88rem;
       }
+      /* ===== ANIMASI ===== */
+      @keyframes up { from { opacity: 0; translate: 0 28px; } }
+      @keyframes pop { from { opacity: 0; scale: 0.94; } }
+      @keyframes dlg { from { opacity: 0; translate: 0 18px; scale: 0.97; } }
+      @keyframes fade { from { opacity: 0; } }
+      @keyframes float { to { translate: -40px 50px; scale: 1.15; } }
+
+      /* progress bar scroll */
+      #bar {
+        position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 20;
+        background: var(--accent); transform-origin: left; scale: 0 1;
+      }
+
+      /* hero: muncul berurutan saat halaman dibuka */
+      .hero > * { animation: up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+      .hero > :nth-child(2) { animation-delay: 0.12s; }
+      .hero > :nth-child(3) { animation-delay: 0.24s; }
+      #home { position: relative; }
+      #home::before {
+        content: ""; position: absolute; right: 0; top: 60px; z-index: -1;
+        width: 320px; height: 320px; border-radius: 50%;
+        background: var(--accent); filter: blur(90px); opacity: 0.18;
+        animation: float 9s ease-in-out infinite alternate;
+      }
+
+      /* garis bawah menu aktif */
+      nav a.l { position: relative; }
+      nav a.l::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
+        height: 2px; background: var(--accent);
+        scale: 0 1; transform-origin: left; transition: scale 0.3s;
+      }
+      nav a.l.on::after { scale: 1 1; }
+
+      /* tombol */
+      .btn:active, .ic:active { scale: 0.94; }
+      .btn.p:hover { translate: 0 -2px; }
+      #theme { transition: 0.5s; }
+
+      /* muncul saat di-scroll */
+      .rv {
+        opacity: 0; translate: 0 24px;
+        transition: opacity 0.7s ease var(--d, 0s), translate 0.7s ease var(--d, 0s);
+      }
+      .rv.in { opacity: 1; translate: 0 0; }
+      .card.rv {
+        transition:
+          opacity 0.7s ease var(--d, 0s), translate 0.7s ease var(--d, 0s),
+          transform 0.25s, border-color 0.25s;
+      }
+      .card.pop { animation: pop 0.35s ease both; }
+      .card .thumb { transition: scale 0.4s; }
+      .card:hover .thumb { scale: 1.04; }
+      .card { overflow: hidden; }
+
+      /* pop-up */
+      dialog[open] { animation: dlg 0.3s ease; }
+      dialog[open]::backdrop { animation: fade 0.3s ease; }
+
       @media (prefers-reduced-motion: reduce) {
         * {
           transition: none !important;
+          animation: none !important;
           scroll-behavior: auto !important;
         }
+        .rv { opacity: 1; translate: none; }
       }
     </style>
   </head>
   <body>
+    <i id="bar"></i>
     <header>
       <div class="wrap">
         <nav>
@@ -414,14 +476,14 @@
           cta1: "Lihat karya",
           cta2: "Hubungi saya",
           aboutp:
-            "Ceritakan dirimu singkat di sini: latar belakang, apa yang kamu kerjakan, dan hal yang kamu pedulikan dalam bekerja.",
+          "Boujour,perkenalkan nama ku Muhammad Afriza Nugraha seorang siswa smkn2 bjm jurusan pplg.Saat ini aku lagi belajar membuat suatu website untuk bekalku did dunia kerja nantinya.Aku adalah orang yang menjujung tinggi kejujuran dalam hal apa pun mau itu pekerjaan,bermain game,berteman,dan berkomunikasi.",
           skills: "Keahlian",
           workp:
             "Kumpulan proyek dan dokumentasi hasil kerja. Klik kartu untuk melihat lebih besar.",
           all: "Semua",
           doc: "Dokumentasi",
           p1t: "Game Scratch Collect The Coin",
-          p1d: "Desain dan pengembangan web.",
+          p1d: "Desain dan pengembangan game scratch.",
           p2t: "Desain Aplikasi",
           p2d: "Rancangan antarmuka mobile.",
           p3t: "Dokumentasi Kegiatan",
@@ -442,24 +504,20 @@
           n5: "Contact",
           hi: "Hi, I'm",
           intro:
-            "A [your profession] who enjoys making things simple, clean, and useful.",
+            "A SMKN 2 BANJARAMASIN student who love challenging thing.",
           cta1: "View work",
           cta2: "Contact me",
           aboutp:
-            "Briefly introduce yourself here: your background, what you do, and what you care about in your work.",
+            "Boujour, let me introduce myself, my name is Muhammad Afriza Nugraha, a student at SMKN2 BJM majoring in PPLG. Currently, I am learning to create a website to prepare me for the world of work in the future. I am a person who upholds honesty in anything, whether it is work, playing games, making friends, and communicating.",
           skills: "Skills",
           workp:
             "A collection of projects and work documentation. Click a card to view it larger.",
           all: "All",
           doc: "Documentation",
-          p1t: "Online Store Website",
-          p1d: "Web design and development.",
-          p2t: "App Design",
-          p2d: "Mobile interface design.",
+          p1t: "Collect The Coins Scratch Game",
+          p1d: "scratch game design and development.",
           p3t: "Activity Documentation",
           p3d: "Photos of work in the field.",
-          p4t: "Landing Page",
-          p4d: "Responsive promotional page.",
           certp: "Proof of skills and training I have completed.",
           c1t: "Web Development Certificate",
           c2t: "UI/UX Design Certificate",
@@ -486,7 +544,9 @@
       root.dataset.theme =
         localStorage.theme ||
         (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+      let spin = 0;
       $("#theme")[0].onclick = () => {
+        $("#theme")[0].style.rotate = (spin += 180) + "deg";
         root.dataset.theme = localStorage.theme =
           root.dataset.theme === "dark" ? "light" : "dark";
       };
@@ -496,12 +556,16 @@
         (b) =>
           (b.onclick = () => {
             $(".tabs .btn").forEach((x) => x.classList.toggle("on", x === b));
-            $("#work .card").forEach((c) =>
-              c.classList.toggle(
-                "hide",
-                b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f,
-              ),
-            );
+            $("#work .card").forEach((c) => {
+              const hide = b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f;
+              c.classList.toggle("hide", hide);
+              c.classList.remove("pop");
+              if (!hide) {
+                c.classList.add("in");
+                void c.offsetWidth; // ulang animasi
+                c.classList.add("pop");
+              }
+            });
           }),
       );
 
@@ -541,6 +605,32 @@
         { rootMargin: "-45% 0px -50% 0px" },
       );
       $("section").forEach((s) => io.observe(s));
+
+      // muncul saat di-scroll
+      const rv = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              rv.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.15 },
+      );
+      $("section:not(#home) h2, .sub, .about > *, .tabs, .card, .chips span, .links a").forEach((e) => {
+        const i = [...e.parentElement.children].indexOf(e);
+        e.style.setProperty("--d", i * 0.1 + "s");
+        e.classList.add("rv");
+        rv.observe(e);
+      });
+
+      // progress bar scroll
+      const bar = $("#bar")[0];
+      addEventListener(
+        "scroll",
+        () => (bar.style.scale = scrollY / (root.scrollHeight - innerHeight) + " 1"),
+        { passive: true },
+      );
 
       setLang(lang);
     </script>
