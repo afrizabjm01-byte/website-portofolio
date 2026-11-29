@@ -348,6 +348,49 @@
         margin: 6px 0 16px;
       }
 
+      /* testimonials */
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      .testimonial-card {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        transition: transform 0.25s, border-color 0.25s;
+      }
+      .testimonial-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+      }
+      .testimonial-quote {
+        color: var(--mute);
+        margin-bottom: 20px;
+        font-size: 0.94rem;
+      }
+      .testimonial-person {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .testimonial-avatar {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        flex: 0 0 42px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--accent) 13%, var(--card));
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .testimonial-person p {
+        color: var(--mute);
+        font-size: 0.82rem;
+      }
+
       /* contact + footer */
       .links {
         display: flex;
@@ -529,6 +572,7 @@
           <a class="l" href="#about" data-i="n2"></a>
           <a class="l" href="#work" data-i="n3"></a>
           <a class="l" href="#cert" data-i="n4"></a>
+          <a class="l" href="#testimonials" data-i="n6"></a>
           <a class="l" href="#contact" data-i="n5"></a>
           <button class="ic" id="lang" aria-label="Switch language">EN</button>
           <button class="ic" id="theme" aria-label="Toggle theme">◐</button>
@@ -628,6 +672,43 @@
         </div>
       </section>
 
+      <section id="testimonials">
+        <h2 data-i="n6"></h2>
+        <p class="sub" data-i="testimonialp"></p>
+        <div class="testimonial-grid">
+          <article class="testimonial-card rv">
+            <p class="testimonial-quote" data-i="testimonial1"></p>
+            <div class="testimonial-person">
+              <div class="testimonial-avatar">A</div>
+              <div>
+                <strong data-i="person1"></strong>
+                <p data-i="role1"></p>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card rv">
+            <p class="testimonial-quote" data-i="testimonial2"></p>
+            <div class="testimonial-person">
+              <div class="testimonial-avatar">B</div>
+              <div>
+                <strong data-i="person2"></strong>
+                <p data-i="role2"></p>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card rv">
+            <p class="testimonial-quote" data-i="testimonial3"></p>
+            <div class="testimonial-person">
+              <div class="testimonial-avatar">C</div>
+              <div>
+                <strong data-i="person3"></strong>
+                <p data-i="role3"></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section id="contact">
         <h2 data-i="n5"></h2>
         <p class="sub" data-i="contactp"></p>
@@ -668,6 +749,14 @@
           n3: "Hasil karya",
           n4: "Sertifikat",
           n5: "Kontak",
+          n6: "Testimoni",
+          testimonialp: "Pendapat dan pengalaman orang-orang yang pernah bekerja sama dengan saya.",
+          testimonial1: "Tulis isi testimoni pertama di sini. Ganti dengan komentar asli dari pemberi testimoni.",
+          testimonial2: "Tulis isi testimoni kedua di sini. Ganti dengan komentar asli dari pemberi testimoni.",
+          testimonial3: "Tulis isi testimoni ketiga di sini. Ganti dengan komentar asli dari pemberi testimoni.",
+          person1: "Nama pemberi testimoni 1", role1: "Teman / rekan kerja",
+          person2: "Nama pemberi testimoni 2", role2: "Guru / pembimbing",
+          person3: "Nama pemberi testimoni 3", role3: "Klien / rekan kerja",
           hi: "Halo, saya",
           intro:
             "Seorang siswa SMKN 2 BANJARMASIN jurusan PPLG yang menyukai hal yang menantang.",
@@ -696,6 +785,14 @@
           n3: "Work",
           n4: "Certificates",
           n5: "Contact",
+          n6: "Testimonials",
+          testimonialp: "Feedback and experiences from people I have worked with.",
+          testimonial1: "Write the first testimonial here. Replace this with a real comment from the person.",
+          testimonial2: "Write the second testimonial here. Replace this with a real comment from the person.",
+          testimonial3: "Write the third testimonial here. Replace this with a real comment from the person.",
+          person1: "Testimonial author 1", role1: "Friend / teammate",
+          person2: "Testimonial author 2", role2: "Teacher / mentor",
+          person3: "Testimonial author 3", role3: "Client / teammate",
           hi: "Hi, I'm",
           intro: "A SMKN 2 BANJARAMASIN student who love challenging thing.",
           cta1: "View work",
@@ -816,7 +913,7 @@
         { threshold: 0.15 },
       );
       $(
-        "section:not(#home) h2, .sub, .about > *, .tabs, .card, .chips span, .links a",
+        "section:not(#home) h2, .sub, .about > *, .tabs, .card, .testimonial-card, .chips span, .links a",
       ).forEach((e) => {
         const i = [...e.parentElement.children].indexOf(e);
         e.style.setProperty("--d", i * 0.1 + "s");
