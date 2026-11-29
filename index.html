@@ -203,13 +203,17 @@
         border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
         border-radius: 24px;
         background: color-mix(in srgb, var(--accent) 9%, var(--card));
-        box-shadow: 0 18px 45px color-mix(in srgb, var(--accent) 13%, transparent);
+        box-shadow: 0 18px 45px
+          color-mix(in srgb, var(--accent) 13%, transparent);
         transform: rotate(-3deg);
-        transition: transform 0.3s, box-shadow 0.3s;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
       }
       .profile-card:hover {
         transform: rotate(0) translateY(-5px);
-        box-shadow: 0 22px 50px color-mix(in srgb, var(--accent) 20%, transparent);
+        box-shadow: 0 22px 50px
+          color-mix(in srgb, var(--accent) 20%, transparent);
       }
       .profile-photo {
         display: block;
@@ -243,9 +247,18 @@
         background: var(--accent);
         vertical-align: 1px;
       }
-      .knowledge.html { top: 22px; left: 0; }
-      .knowledge.css { right: 0; top: 128px; }
-      .knowledge.js { bottom: 18px; left: 12px; }
+      .knowledge.html {
+        top: 22px;
+        left: 0;
+      }
+      .knowledge.css {
+        right: 0;
+        top: 128px;
+      }
+      .knowledge.js {
+        bottom: 18px;
+        left: 12px;
+      }
       .about-info {
         display: grid;
         gap: 22px;
@@ -359,7 +372,9 @@
         border: 1px solid var(--line);
         border-radius: 16px;
         background: var(--card);
-        transition: transform 0.25s, border-color 0.25s;
+        transition:
+          transform 0.25s,
+          border-color 0.25s;
       }
       .testimonial-card:hover {
         transform: translateY(-4px);
@@ -604,7 +619,11 @@
             <span class="knowledge js">JavaScript</span>
             <div class="profile-card">
               <!-- Ganti foto-saya.jpg dengan nama file fotomu -->
-              <img class="profile-photo" src="myself.jpeg" alt="Foto profil saya" />
+              <img
+                class="profile-photo"
+                src="myself.jpeg"
+                alt="Foto profil saya"
+              />
             </div>
           </div>
           <div class="about-info">
@@ -679,7 +698,7 @@
           <article class="testimonial-card rv">
             <p class="testimonial-quote" data-i="testimonial1"></p>
             <div class="testimonial-person">
-              <div class="testimonial-avatar">A</div>
+              <div class="testimonial-avatar">R</div>
               <div>
                 <strong data-i="person1"></strong>
                 <p data-i="role1"></p>
@@ -689,7 +708,7 @@
           <article class="testimonial-card rv">
             <p class="testimonial-quote" data-i="testimonial2"></p>
             <div class="testimonial-person">
-              <div class="testimonial-avatar">B</div>
+              <div class="testimonial-avatar">RP</div>
               <div>
                 <strong data-i="person2"></strong>
                 <p data-i="role2"></p>
@@ -699,7 +718,7 @@
           <article class="testimonial-card rv">
             <p class="testimonial-quote" data-i="testimonial3"></p>
             <div class="testimonial-person">
-              <div class="testimonial-avatar">C</div>
+              <div class="testimonial-avatar">W</div>
               <div>
                 <strong data-i="person3"></strong>
                 <p data-i="role3"></p>
@@ -750,13 +769,20 @@
           n4: "Sertifikat",
           n5: "Kontak",
           n6: "Testimoni",
-          testimonialp: "Pendapat dan pengalaman orang-orang yang pernah bekerja sama dengan saya.",
-          testimonial1: "Tulis isi testimoni pertama di sini. Ganti dengan komentar asli dari pemberi testimoni.",
-          testimonial2: "Tulis isi testimoni kedua di sini. Ganti dengan komentar asli dari pemberi testimoni.",
-          testimonial3: "Tulis isi testimoni ketiga di sini. Ganti dengan komentar asli dari pemberi testimoni.",
-          person1: "Nama pemberi testimoni 1", role1: "Teman / rekan kerja",
-          person2: "Nama pemberi testimoni 2", role2: "Guru / pembimbing",
-          person3: "Nama pemberi testimoni 3", role3: "Klien / rekan kerja",
+          testimonialp:
+            "Pendapat dan pengalaman orang-orang yang pernah bekerja sama dengan saya.",
+          testimonial1:
+            "Selama saya bekerja sama untuk belajar bersama dengan Afriza, saya lumayan terbantu dari penjelasannya yang mudah dimengerti dan komunikasi skill yang baik saat berkoordinasi",
+          testimonial2:
+            "Selama saya berkerja sama dengan Afriza,saya rasa orangnya baik,tentunya ia selalu menjadi pemimpin dalam kelompok, selalu merencanakan setiap pekerjaan dan efisien,klo ada kesalahan dalam bekerja beliau selalu mencari jalan keluar,mines nya bisa marah klo kd sesuai 💀,but at least dia good lah dalam kelompok, mengusahakan yang terbaik buat kelompok.",
+          testimonial3:
+            "jadi pas berkelompok sama kamu, rasanya bisa lebih santai, kenapa santai? karna kamu orangnya to the point. Jadi pas aku pulang ke rumah setelah pembagian tugas kerkom, kamu biasanya langsung ngirim, kamu juga lebih enak diajak ngobrolnya, mungkin kamu sebelum presentasi juga udah mahamin duluan, jadi pas kita presentasi itu lancar, hampir tidak ada kendala. Oke sih, ga basa basi",
+          person1: "Muhammad Raffa Nur Aditya",
+          role1: "Teman / rekan kerja",
+          person2: "Ramadina putri",
+          role2: "Teman",
+          person3: "Weny Adelia",
+          role3: "Teman",
           hi: "Halo, saya",
           intro:
             "Seorang siswa SMKN 2 BANJARMASIN jurusan PPLG yang menyukai hal yang menantang.",
@@ -786,13 +812,21 @@
           n4: "Certificates",
           n5: "Contact",
           n6: "Testimonials",
-          testimonialp: "Feedback and experiences from people I have worked with.",
-          testimonial1: "Write the first testimonial here. Replace this with a real comment from the person.",
-          testimonial2: "Write the second testimonial here. Replace this with a real comment from the person.",
-          testimonial3: "Write the third testimonial here. Replace this with a real comment from the person.",
-          person1: "Testimonial author 1", role1: "Friend / teammate",
-          person2: "Testimonial author 2", role2: "Teacher / mentor",
-          person3: "Testimonial author 3", role3: "Client / teammate",
+          testimonialp:
+            "Feedback and experiences from people I have worked with.",
+          testimonial1:
+            "During my time working together to learn with Afriza, I was quite helped by his easy-to-understand explanations and good communication skills when coordinating.",
+          testimonial2:
+            "During my time working with Afriza, I think he is a good person, of course he is always a leader in the group, always planning every job and being efficient, if there is a mistake in his work he always looks for a way out, his weaknesses can be angry if it is not appropriate 💀, but at least he is good in the group, trying his best for the group",
+          testimonial3:
+            "So when I'm in a group with you, I feel more relaxed, why relaxed? Because you're a straight-to-the-point person. So when I get home after handing out group work assignments, you usually send them straight away, you're also easier to talk to, maybe you already understand it before the presentation, so when we present it goes smoothly, there are almost no obstacles. Okay, no fuss",
+          person1:
+            "Muhammad Raffa Nur Aditya",
+          role1: "Friend / teammate",
+          person2: "Ramadina putri",
+          role2: "Friend",
+          person3: "Weny adelia",
+          role3: "Friend",
           hi: "Hi, I'm",
           intro: "A SMKN 2 BANJARAMASIN student who love challenging thing.",
           cta1: "View work",
@@ -866,7 +900,8 @@
         c.onclick = () => {
           const d = $("#dImg")[0];
           const cardImage = $("img.thumb", c)[0];
-          const source = cardImage?.currentSrc || cardImage?.src || c.dataset.src;
+          const source =
+            cardImage?.currentSrc || cardImage?.src || c.dataset.src;
 
           if (source) {
             d.src = source;
