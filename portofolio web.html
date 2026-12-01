@@ -653,7 +653,8 @@
             <div>
               <p class="sub" data-i="skills" style="margin-bottom: 12px"></p>
               <div class="chips">
-                <span>HTML & CSS</span><span>JavaScript</span><span>Git & Github</span>
+                <span>HTML & CSS</span><span>JavaScript</span
+                ><span>Git & Github</span>
               </div>
             </div>
           </div>
@@ -668,10 +669,12 @@
           <button class="btn" data-f="web">Game</button>
           <button class="btn" data-f="doc" data-i="doc"></button>
         </div>
-        <!-- Ganti data-src dengan path fotomu / Replace data-src with your image path -->
         <div class="grid">
           <article class="card" data-cat="web">
-            <iframe class="thumb" src="GAME COLLECT THE COIN.html"
+            <iframe
+              class="thumb"
+              src="GAME COLLECT THE COIN.html"
+              title="Collect The Coin"
               >foto.jpg</iframe
             >
             <div class="t">
@@ -679,24 +682,69 @@
               <p data-i="p1d"></p>
             </div>
             <div class="game-actions">
-              <button class="btn p" id="showGameDetails" type="button" data-i="gameDetailButton"></button>
+              <button
+                class="btn p detail-button"
+                type="button"
+                data-detail="coin"
+                data-i="gameDetailButton"
+              ></button>
             </div>
           </article>
+
           <article class="card" data-cat="doc" data-src="">
             <img
               class="thumb"
               src="dokumentasi.jpeg"
-              height="200px"
-              width="300px"
+              alt="Dokumentasi proyek"
             />
             <div class="t">
-              <h3 data-i="p3t"></h3>
-              <p data-i="p3d"></p>
+              <h3 data-i="docTitle"></h3>
+              <p data-i="docDescription"></p>
+            </div>
+          </article>
+
+          <article class="card" data-cat="web">
+            <img
+              class="thumb"
+              src="quees character photo.jpeg"
+              alt="Guess the Character"
+            />
+            <div class="t">
+              <h3 data-i="guessTitle"></h3>
+              <p data-i="guessDescription"></p>
+            </div>
+            <div class="game-actions">
+              <button
+                class="btn p detail-button"
+                type="button"
+                data-detail="guess"
+                data-i="gameDetailButton"
+              ></button>
+            </div>
+          </article>
+
+          <article class="card" data-cat="web">
+            <div
+              class="thumb"
+              style="font-size: 2rem; font-weight: 800; color: var(--accent)"
+            >
+            <img src="web porto photo.jpeg" height="200px" width="300px">
+            </div>
+            <div class="t">
+              <h3 data-i="progressTitle"></h3>
+              <p data-i="progressDescription"></p>
+            </div>
+            <div class="game-actions">
+              <button
+                class="btn p detail-button"
+                type="button"
+                data-detail="progress"
+                data-i="gameDetailButton"
+              ></button>
             </div>
           </article>
         </div>
       </section>
-
       <section id="cert">
         <h2 data-i="n4"></h2>
         <p class="sub" data-i="certp"></p>
@@ -786,15 +834,15 @@
     </dialog>
 
     <dialog id="gameDetails" class="game-detail-dialog">
-      <h3 data-i="gameDetailTitle"></h3>
-      <p data-i="gameDetailIntro"></p>
-      <ul>
-        <li data-i="gameDetailGoal"></li>
-        <li data-i="gameDetailMechanic"></li>
-        <li data-i="gameDetailScore"></li>
-        <li data-i="gameDetailTheme"></li>
-      </ul>
-      <button class="btn" id="closeGameDetails" type="button" data-i="close"></button>
+      <h3 id="detailTitle"></h3>
+      <p id="detailIntro"></p>
+      <ul id="detailList"></ul>
+      <button
+        class="btn"
+        id="closeGameDetails"
+        type="button"
+        data-i="close"
+      ></button>
     </dialog>
 
     <script>
@@ -836,13 +884,43 @@
           p1d: "Game scratch.",
           gameDetailButton: "Detail Game",
           gameDetailTitle: "Collect The Coin",
-          gameDetailIntro: "Game Scratch bertema kerajaan dengan gaya visual pixel sederhana.",
+          gameDetailIntro:
+            "Game Scratch bertema kerajaan dengan gaya visual pixel sederhana.",
           gameDetailGoal: "Tujuan: mengumpulkan koin.",
           gameDetailMechanic: "Mekanik: mengambil koin dengan menkliknya.",
-          gameDetailScore: "Skor: bertambah 1 setiap kali koin berhasil diambil, lalu koin akan berpindah tempat.",
+          gameDetailScore:
+            "Skor: bertambah 1 setiap kali koin berhasil diambil, lalu koin akan berpindah tempat.",
           gameDetailTheme: "Tema: kerajaan medieval.",
-          p3t: "Dokumentasi Kegiatan",
-          p3d: "Foto hasil kerja di lapangan.",
+          coinDetailItems: [
+            "Tujuan: mengumpulkan koin.",
+            "Mekanik: mengambil koin dengan mengekliknya.",
+            "Skor: bertambah 1 setiap kali koin berhasil diambil, lalu koin berpindah tempat.",
+            "Tema: kerajaan medieval.",
+          ],
+          p3t: "Quess the character",
+          p3d: "Webgame tebak nama karakter anime",
+          docTitle: "Dokumentasi",
+          docDescription: "Dokumentasi kegiatan dan proses pengerjaan proyek.",
+          guessTitle: "Guess the Character",
+          guessDescription: "Webgame untuk menebak nama karakter anime.",
+          progressTitle: "Website Portofolio",
+          progressDescription:
+            "Proyek website portofolio pribadi.",
+          guessDetailTitle: "Guess the Character",
+          guessDetailIntro:
+            "Webgame sederhana untuk menguji pengetahuan tentang karakter anime.",
+          guessDetailItems: [
+            "Tujuan: menebak nama karakter berdasarkan gambar yang ditampilkan.",
+            "Mekanik: masukkan jawaban pada kolom yang tersedia.",
+            "Interaksi: lanjut ke karakter berikutnya setelah menjawab dengan benar.",
+          ],
+          progressDetailTitle: "Website portofolio",
+          progressDetailIntro:
+            "Proyek web portofolio yang dibuat menggunakan HTML, CSS, dan JavaScript.",
+          progressDetailItems: [
+            "Tujuan: menunjukkan informasi personal saya.",
+            "Tampilan: modern dan mudah dilihat mata.",
+          ],
           certp: "Bukti kompetisi yang saya ikuti.",
           c1t: "Sertifikat Lomba Bahasa Inggris",
           contactp:
@@ -864,8 +942,7 @@
             "During my time working with Afriza, I think he is a good person, of course he is always a leader in the group, always planning every job and being efficient, if there is a mistake in his work he always looks for a way out, his weaknesses can be angry if it is not appropriate 💀, but at least he is good in the group, trying his best for the group",
           testimonial3:
             "So when I'm in a group with you, I feel more relaxed, why relaxed? Because you're a straight-to-the-point person. So when I get home after handing out group work assignments, you usually send them straight away, you're also easier to talk to, maybe you already understand it before the presentation, so when we present it goes smoothly, there are almost no obstacles. Okay, no fuss",
-          person1:
-            "Muhammad Raffa Nur Aditya",
+          person1: "Muhammad Raffa Nur Aditya",
           role1: "Friend / teammate",
           person2: "Ramadina putri",
           role2: "Friend",
@@ -886,13 +963,43 @@
           p1d: "Scratch game",
           gameDetailButton: "Game Details",
           gameDetailTitle: "Collect The Coin",
-          gameDetailIntro: "A Scratch game with a kingdom theme and a simple pixel-art visual style.",
+          gameDetailIntro:
+            "A Scratch game with a kingdom theme and a simple pixel-art visual style.",
           gameDetailGoal: "Goal: Collect coins.",
           gameDetailMechanic: "Mechanic: Collects a coin by click it.",
-          gameDetailScore: "Score: increases by 1 each time a coin is collected, and the coin will move place.",
+          gameDetailScore:
+            "Score: increases by 1 each time a coin is collected, and the coin will move place.",
           gameDetailTheme: "Theme: a medieval kingdom.",
-          p3t: "Activity Documentation",
-          p3d: "Photos of work in the field.",
+          coinDetailItems: [
+            "Goal: collect coins.",
+            "Mechanic: click a coin to collect it.",
+            "Score: increases by 1 each time a coin is collected, then the coin moves to a new location.",
+            "Theme: a medieval kingdom.",
+          ],
+          docTitle: "Documentation",
+          docDescription:
+            "Documentation of activities and project development process.",
+          guessTitle: "Guess the Character",
+          guessDescription:
+            "A web game where players guess anime character names.",
+          progressTitle: "Personal Portfolio Website",
+          progressDescription:
+            "A personal portfolio website project.",
+          guessDetailTitle: "Guess the Character",
+          guessDetailIntro:
+            "A simple web game to test knowledge of anime characters.",
+          guessDetailItems: [
+            "Goal: guess the character's name from the displayed image.",
+            "Mechanic: enter an answer in the provided input field.",
+            "Interaction: move to the next character after answering correctly.",
+          ],
+          progressDetailTitle: "Website portofolio",
+          progressDetailIntro:
+            "A simple web project built with HTML, CSS, and JavaScript.",
+          progressDetailItems: [
+            "Goal: show my personal information .",
+            "Display: modern and pleasing to the eyes.",
+          ],
           certp: "Proof of competition i participated.",
           c1t: "English Competition Certificate",
           contactp:
@@ -903,12 +1010,17 @@
       const $ = (s, r = document) => [...r.querySelectorAll(s)];
       let lang = localStorage.lang || "id";
 
+      let activeDetailKey = null;
+
       function setLang(l) {
         lang = l;
         localStorage.lang = l;
         document.documentElement.lang = l;
         $("[data-i]").forEach((e) => (e.textContent = T[l][e.dataset.i]));
         $("#lang").textContent = l === "id" ? "EN" : "ID";
+        if (activeDetailKey && gameDetails.open) {
+          renderProjectDetails(activeDetailKey);
+        }
       }
       $("#lang")[0].onclick = () => setLang(lang === "id" ? "en" : "id");
 
@@ -971,12 +1083,52 @@
         if (e.target === dlg) dlg.close();
       };
 
-      // Dialog khusus untuk menampilkan detail game.
+      // Dialog detail untuk setiap proyek pada bagian Work.
       const gameDetails = $("#gameDetails")[0];
-      $("#showGameDetails")[0].onclick = (e) => {
-        e.stopPropagation();
-        gameDetails.showModal();
+      const projectDetails = {
+        coin: {
+          titleKey: "gameDetailTitle",
+          introKey: "gameDetailIntro",
+          itemsKey: "coinDetailItems",
+        },
+        guess: {
+          titleKey: "guessDetailTitle",
+          introKey: "guessDetailIntro",
+          itemsKey: "guessDetailItems",
+        },
+        progress: {
+          titleKey: "progressDetailTitle",
+          introKey: "progressDetailIntro",
+          itemsKey: "progressDetailItems",
+        },
       };
+      function renderProjectDetails(key) {
+        const detail = projectDetails[key];
+        const language = T[lang];
+        $("#detailTitle")[0].textContent = language[detail.titleKey];
+        $("#detailIntro")[0].textContent = language[detail.introKey];
+        $("#detailList")[0].replaceChildren(
+          ...language[detail.itemsKey].map((item) => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            return li;
+          }),
+        );
+      }
+      function showProjectDetails(key) {
+        activeDetailKey = key;
+        renderProjectDetails(key);
+        gameDetails.showModal();
+      }
+      gameDetails.addEventListener("close", () => {
+        activeDetailKey = null;
+      });
+      $(".detail-button").forEach((button) => {
+        button.onclick = (e) => {
+          e.stopPropagation();
+          showProjectDetails(button.dataset.detail);
+        };
+      });
       $("#closeGameDetails")[0].onclick = () => gameDetails.close();
       gameDetails.onclick = (e) => {
         if (e.target === gameDetails) gameDetails.close();
