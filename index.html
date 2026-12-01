@@ -361,6 +361,28 @@
         margin: 6px 0 16px;
       }
 
+      /* tombol dan detail game */
+      .game-actions {
+        padding: 0 18px 18px;
+      }
+      .game-detail-dialog {
+        padding: 24px;
+      }
+      .game-detail-dialog h3 {
+        margin-bottom: 10px;
+      }
+      .game-detail-dialog p {
+        color: var(--mute);
+        margin-bottom: 14px;
+      }
+      .game-detail-dialog ul {
+        padding-left: 20px;
+        margin: 0 0 20px;
+      }
+      .game-detail-dialog li {
+        margin: 6px 0;
+      }
+
       /* testimonials */
       .testimonial-grid {
         display: grid;
@@ -656,6 +678,9 @@
               <h3 data-i="p1t"></h3>
               <p data-i="p1d"></p>
             </div>
+            <div class="game-actions">
+              <button class="btn p" id="showGameDetails" type="button" data-i="gameDetailButton"></button>
+            </div>
           </article>
           <article class="card" data-cat="doc" data-src="">
             <img
@@ -760,12 +785,24 @@
       </div>
     </dialog>
 
+    <dialog id="gameDetails" class="game-detail-dialog">
+      <h3 data-i="gameDetailTitle"></h3>
+      <p data-i="gameDetailIntro"></p>
+      <ul>
+        <li data-i="gameDetailGoal"></li>
+        <li data-i="gameDetailMechanic"></li>
+        <li data-i="gameDetailScore"></li>
+        <li data-i="gameDetailTheme"></li>
+      </ul>
+      <button class="btn" id="closeGameDetails" type="button" data-i="close"></button>
+    </dialog>
+
     <script>
       const T = {
         id: {
           n1: "Beranda",
           n2: "Tentang Saya",
-          n3: "Hasil karya",
+          n3: "Hasil karya dan dokumentasi",
           n4: "Sertifikat",
           n5: "Kontak",
           n6: "Testimoni",
@@ -795,8 +832,15 @@
             "Kumpulan proyek dan dokumentasi hasil kerja. Klik kartu untuk melihat lebih besar.",
           all: "Semua",
           doc: "Dokumentasi",
-          p1t: "Game Scratch Collect The Coin",
-          p1d: "Desain dan pengembangan game scratch.",
+          p1t: "Collect The Coin",
+          p1d: "Game scratch.",
+          gameDetailButton: "Detail Game",
+          gameDetailTitle: "Collect The Coin",
+          gameDetailIntro: "Game Scratch bertema kerajaan dengan gaya visual pixel sederhana.",
+          gameDetailGoal: "Tujuan: mengumpulkan koin.",
+          gameDetailMechanic: "Mekanik: mengambil koin dengan menkliknya.",
+          gameDetailScore: "Skor: bertambah 1 setiap kali koin berhasil diambil, lalu koin berpindah tempat.",
+          gameDetailTheme: "Tema: kerajaan medieval.",
           p3t: "Dokumentasi Kegiatan",
           p3d: "Foto hasil kerja di lapangan.",
           certp: "Bukti kompetisi yang saya ikuti.",
@@ -838,8 +882,15 @@
             "A collection of projects and work documentation. Click a card to view it larger.",
           all: "All",
           doc: "Documentation",
-          p1t: "Collect The Coins Scratch Game",
-          p1d: "Scratch game design and development.",
+          p1t: "Collect The Coins",
+          p1d: "Scratch game",
+          gameDetailButton: "Game Details",
+          gameDetailTitle: "Collect The Coin",
+          gameDetailIntro: "A Scratch game with a kingdom theme and a simple pixel-art visual style.",
+          gameDetailGoal: "Goal: Collect coins.",
+          gameDetailMechanic: "Mechanic: Collects a coin by click it.",
+          gameDetailScore: "Score: increases by 1 each time a coin is collected, and the coin move place.",
+          gameDetailTheme: "Theme: a medieval kingdom.",
           p3t: "Activity Documentation",
           p3d: "Photos of work in the field.",
           certp: "Proof of competition i participated.",
@@ -918,6 +969,17 @@
       $("#dX")[0].onclick = () => dlg.close();
       dlg.onclick = (e) => {
         if (e.target === dlg) dlg.close();
+      };
+
+      // Dialog khusus untuk menampilkan detail game.
+      const gameDetails = $("#gameDetails")[0];
+      $("#showGameDetails")[0].onclick = (e) => {
+        e.stopPropagation();
+        gameDetails.showModal();
+      };
+      $("#closeGameDetails")[0].onclick = () => gameDetails.close();
+      gameDetails.onclick = (e) => {
+        if (e.target === gameDetails) gameDetails.close();
       };
 
       // menu aktif saat scroll
